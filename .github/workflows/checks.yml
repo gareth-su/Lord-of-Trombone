@@ -1,0 +1,45 @@
+name: Windows source checks
+
+"on":
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+          architecture: x64
+      - name: Test without external packages
+        run: python tools/check.py
+      - name: Install optional dependencies
+        run: |
+          python -m pip install --only-binary=:all: -r requirements-ui.txt "numpy>=1.26,<3" ruff==0.17.8
+      - name: Lint tracked Python
+        run: python -m ruff check .
+      - name: Test the clean archive with all dependencies
+        run: python tools/check.py --full
+      - name: Verify the local source release
+        run: |
+          python tools/release.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/release.py --verify
+      - name: Build and test both Windows x64 applications
+        if: matrix.python == '3.12'
+        run: |
+          python -m pip install --only-binary=:all: -r requirements-build.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/build_windows.py

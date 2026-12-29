@@ -1,0 +1,3 @@
+# Desktop only. The CLI and live player use the Python standard library.
+PySide6-Essentials==6.12.1
+truststore==0.10.5

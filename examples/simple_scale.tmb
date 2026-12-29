@@ -1,0 +1,27 @@
+{
+  "name": "Lord of Trombone Scale",
+  "shortName": "Scale",
+  "trackRef": "autoplay_scale",
+  "year": 2026,
+  "author": "local",
+  "genre": "test",
+  "description": "A short scale and a rising glissando for the offline inspector.",
+  "difficulty": 1,
+  "savednotespacing": 120,
+  "endpoint": 12,
+  "timesig": 4,
+  "tempo": 120,
+  "lyrics": [],
+  "UNK1": 0,
+  "notes": [
+    [0, 0.75, -165.0, 0.0, -165.0],
+    [1, 0.75, -137.5, 0.0, -137.5],
+    [2, 0.75, -110.0, 0.0, -110.0],
+    [3, 0.75, -82.5, 0.0, -82.5],
+    [4, 0.75, -55.0, 0.0, -55.0],
+    [5, 0.75, -27.5, 0.0, -27.5],
+    [6, 0.75, 0.0, 0.0, 0.0],
+    [7, 0.75, 27.5, 0.0, 27.5],
+    [8, 1.5, 55.0, 110.0, 165.0]
+  ]
+}
