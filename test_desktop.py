@@ -206,7 +206,8 @@ class LocalFilesTests(unittest.TestCase):
 
     def test_panel_directories_follow_steam_libraries_and_game_override(self):
         with tempfile.TemporaryDirectory() as tmp:
-            base = Path(tmp)
+            # Windows can give TEMP an 8.3 alias. Match the scanner's canonical roots.
+            base = Path(tmp).resolve()
             steam = base / "Steam"
             games = base / "游戏库"
             (steam / "steamapps").mkdir(parents=True)
@@ -257,7 +258,7 @@ class LocalFilesTests(unittest.TestCase):
     def test_extra_folder_offline_is_reversible_but_unlink_removes_index_rows(self):
         with (tempfile.TemporaryDirectory() as tmp, patch.object(helper, "find_steam_roots", return_value=[]),
               patch("builtins.print")):
-            base = Path(tmp)
+            base = Path(tmp).resolve()
             music = base / "songs"
             music.mkdir()
             song = music / "scale.tmb"
@@ -279,7 +280,7 @@ class LocalFilesTests(unittest.TestCase):
     def test_panel_scan_reports_missing_empty_and_partial_without_paths(self):
         with (tempfile.TemporaryDirectory() as tmp, patch.object(helper, "candidate_chart_roots") as roots,
               patch.object(helper, "find_trombone_install", return_value=None)):
-            base = Path(tmp)
+            base = Path(tmp).resolve()
             index = base / "index.json"
             args = ["list", "--index", str(index), "--summary-only", "--panel-status"]
             roots.return_value = []
@@ -289,6 +290,7 @@ class LocalFilesTests(unittest.TestCase):
                     self.assertEqual(helper.main(args), 0)
                 self.assertIn("@slidepilot/library " + status, out.getvalue())
                 self.assertNotIn(tmp, out.getvalue())
+                self.assertNotIn(str(base), out.getvalue())
 
             check("missing")
             for name in ["custom", "workshop"]:
@@ -317,7 +319,7 @@ class LocalFilesTests(unittest.TestCase):
 
     def test_refresh_distinguishes_offline_roots_from_deleted_files(self):
         with tempfile.TemporaryDirectory() as tmp, patch("builtins.print"):
-            home = Path(tmp)
+            home = Path(tmp).resolve()
             roots = [(home / key, key) for key in ("workshop", "custom", "manual")]
             for folder, _ in roots:
                 folder.mkdir()
@@ -447,7 +449,7 @@ class DesktopTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.path = Path(temp.name)
+        self.path = Path(temp.name).resolve()
         self.paths = []
         self.detect = self.enterContext(patch.object(desktop, "game_window", return_value=None))
         self.find = self.enterContext(patch.object(helper, "find_trombone_install", return_value=None))

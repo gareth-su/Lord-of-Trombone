@@ -76,7 +76,7 @@ class AutoplayCoreTests(unittest.TestCase):
             manifest.write_text(settings, encoding="utf-8")
             self.assertIsNone(helper.find_trombone_install())
             manifest.write_text(settings + " }", encoding="utf-8")
-            self.assertEqual(helper.find_trombone_install(), valid)
+            self.assertEqual(helper.find_trombone_install(), valid.resolve())
 
     def test_index_and_preview_agree_for_list_tmb_and_zero_length_rows(self):
         with tempfile.TemporaryDirectory() as tmp:
