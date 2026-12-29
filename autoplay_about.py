@@ -260,7 +260,7 @@ class About(MenuDialog):
         self.forget.clicked.connect(self.forget_source)
         row.addWidget(self.forget)
         source.addLayout(row)
-        source.addWidget(label("只填写你信任的公开仓库。更新包由该仓库的发布者提供，校验值无法证明发布者身份。", 13, DIM, wrap=True))
+        source.addWidget(label("默认使用项目官方仓库。更改来源前请核对发布者身份，校验值只能验证文件完整性。", 13, DIM, wrap=True))
         source.addWidget(rule())
         self.auto = StartupSwitch("启动时检查新版本")
         self.auto.setFixedHeight(30)
@@ -416,7 +416,8 @@ class About(MenuDialog):
         running = bool(self.operation)
         saved = bool(self.repo and self.address.text().strip() == self.repo)
         self.address.setEnabled(not running)
-        self.save.setEnabled(not running and bool(self.address.text().strip()) and not saved)
+        self.save.setText("保存来源" if self.address.text().strip() else "恢复官方")
+        self.save.setEnabled(not running and not saved)
         self.forget.setEnabled(not running and bool(self.repo or self.address.text()))
         self.auto.setEnabled(not running and saved)
         for btn in self.links:
@@ -442,16 +443,18 @@ class About(MenuDialog):
         self.progress.hide()
         self.owner.update_badge("")
         if not self.address.text().strip():
-            self.report("尚未设置更新来源", "连接项目的 GitHub 仓库后，即可检查正式版本。")
+            self.report("尚未设置更新来源", "点「恢复官方」使用项目仓库，也可填写其他可信的公开仓库。")
         elif self.address.text().strip() != self.repo:
             self.report("确认更新来源", "请核对仓库所有者。检查更新时将保存此地址。")
+        elif self.repo == updates.DEFAULT_REPO:
+            self.report("检查新版本", "已选用官方仓库。只查询正式版本，不会自动安装。")
         else:
             self.report("检查新版本", "仅查询 GitHub Releases 的正式版本，不会自动安装。")
         self.controls()
 
     def save_source(self):
         try:
-            name = updates.repository(self.address.text())
+            name = updates.repository(self.address.text().strip() or updates.DEFAULT_REPO)
             automatic = name == self.repo and self.auto.isChecked()
             updates.save_preferences(self.folder, name, automatic)
         except updates.UpdateError as exc:
@@ -469,7 +472,7 @@ class About(MenuDialog):
     def forget_source(self):
         try:
             updates.save_preferences(self.folder, "", False)
-        except OSError:
+        except (AutoplayError, OSError):
             self.report("清除失败", "请检查数据目录权限。", RED)
             return
         self.repo = ""

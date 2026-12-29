@@ -47,14 +47,27 @@ class UpdateTests(unittest.TestCase):
     def test_local_preferences_are_opt_in_and_separate(self):
         p = self.folder / "config.json"
         p.write_bytes(b"untouched")
-        self.assertEqual(u.preferences(self.folder), ("", False))
+        self.assertEqual(u.preferences(self.folder), ("gareth-su/Lord-of-Trombone", False))
+        self.assertFalse((self.folder / u.SETTINGS).exists())
         u.save_preferences(self.folder, REPO, True)
         self.assertEqual(u.preferences(self.folder), (REPO, True))
         (self.folder / u.SETTINGS).write_bytes(b'{"repo":"team/Lord-of-Trombone","automatic":"yes"}')
         self.assertEqual(u.preferences(self.folder), (REPO, False))
         u.save_preferences(self.folder, "", True)
-        self.assertFalse((self.folder / u.SETTINGS).exists())
+        self.assertEqual(u.preferences(self.folder), ("", False))
+        self.assertFalse(json.loads((self.folder / u.SETTINGS).read_text())["automatic"])
         self.assertEqual(p.read_bytes(), b"untouched")
+
+    def test_official_repository_and_malformed_preferences(self):
+        with patch.object(u, "fetch", return_value=json.dumps(release()).encode()) as fetch:
+            repo, automatic = u.preferences(self.folder)
+            self.assertFalse(automatic)
+            self.assertTrue(u.latest(repo, "exe", self.stop).available)
+            self.assertEqual(fetch.call_args.args[0],
+                             "https://api.github.com/repos/gareth-su/Lord-of-Trombone/releases/latest")
+        for bad in ('{}', '{', '{"repo":"wrong","automatic":true}'):
+            (self.folder / u.SETTINGS).write_text(bad)
+            self.assertEqual(u.preferences(self.folder), ("", False))
 
     def test_stable_versions_only_and_numeric_order(self):
         with patch.object(u, "APP_VERSION", "99.9.9"):

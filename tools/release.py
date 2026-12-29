@@ -16,7 +16,7 @@ from zlib import error as CompressionError
 
 ROOT = Path(__file__).resolve().parents[1]
 APP_NAME = "Lord of Trombone"
-VERSION = "0.10.0"
+VERSION = "0.10.1"
 NAME = f"{APP_NAME.replace(' ', '-')}-{VERSION}"
 
 # Explicit on purpose: nobody's music, art, settings, traces or development

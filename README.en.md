@@ -6,10 +6,12 @@ Lord of Trombone follows a local custom or Steam Workshop song in Trombone Champ
 
 ![The Chinese desktop console on first launch](docs/console.png)
 
+**Windows x64** · [Standalone EXE](https://github.com/gareth-su/Lord-of-Trombone/releases/download/v0.10.1/Lord-of-Trombone-0.10.1-windows-x64.exe) · [Portable ZIP](https://github.com/gareth-su/Lord-of-Trombone/releases/download/v0.10.1/Lord-of-Trombone-0.10.1-windows-x64.zip) · [Releases and checksums](https://github.com/gareth-su/Lord-of-Trombone/releases/latest)
+
 ## Requirements and setup
 
 - Windows x64 and the verified Steam build of Trombone Champ v1.30C.
-- Open **`Lord-of-Trombone-0.10.0-windows-x64.exe`** directly. No Python installation is required. For the portable ZIP, extract the entire folder and run `Lord of Trombone.exe` next to `_internal`. These builds are unsigned. Verify SHA-256 against a trusted source. See [third-party notices](licenses/NOTICE.md).
+- Open **`Lord-of-Trombone-0.10.1-windows-x64.exe`** directly. No Python installation is required. For the portable ZIP, extract the entire folder and run `Lord of Trombone.exe` next to `_internal`. These builds are unsigned. Verify SHA-256 against a trusted source. See [third-party notices](licenses/NOTICE.md).
 - Both builds use `%LOCALAPPDATA%\SlidePilot` for the optional `config.json` and the private `charts_index.json`. The app builds the index automatically. No file migration is needed. Open the new app manually when upgrading from SlidePilot. Older clients only recognize assets under the old name.
 - For source development use 64-bit Python 3.11–3.14. Run [setup_app.bat](setup_app.bat) once, then [launch_app.bat](launch_app.bat). See [Windows builds](CONTRIBUTING.md) for packaging.
 - The command-line player uses the Python standard library. Run from the project root. These checks work without the game.
@@ -45,7 +47,7 @@ The first launch discovers custom and Workshop charts. Later launches display th
 
 ## About and updates
 
-Open **帮助 → 关于与更新** to set a trusted public GitHub repository and select **检查更新**. No repository is preconfigured. Startup checks are off by default and only notify you. Select **下载更新** to download a matching stable release, then **重启并更新** after SHA-256 verification. The standalone build keeps a backup, the portable build starts in a sibling folder, and the source edition only checks for updates. Verify the owner independently. The checksum does not authenticate the publisher.
+Open **帮助 → 关于与更新** and select **检查更新**. The default source is `gareth-su/Lord-of-Trombone`. Custom sources are preserved. Clear the current source with × and select **恢复官方** to restore the project repository. Users of 0.8.0 through 0.10.0 can enter the repository name manually. Startup checks are off by default and only notify you. Select **下载更新** to download a matching stable release, then **重启并更新** after SHA-256 verification. The standalone build keeps a backup, the portable build starts in a sibling folder, and the source edition only checks for updates. Verify the owner independently. The checksum does not authenticate the publisher.
 
 The help menu also provides offline license texts, permissions, the local data folder and an option to clear only the chart index. Update requests disclose the repository, your IP address and the app version to GitHub. Disabling or removing the update source has no effect on playback.
 

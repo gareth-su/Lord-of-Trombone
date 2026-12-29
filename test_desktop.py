@@ -1045,7 +1045,9 @@ class DesktopTests(unittest.TestCase):
         self.pump()
         about = panel.about
         self.assertTrue(about.isVisible())
-        self.assertFalse(about.action.isEnabled())
+        self.assertEqual(about.address.text(), "gareth-su/Lord-of-Trombone")
+        self.assertTrue(about.action.isEnabled())
+        self.assertTrue(all(btn.isEnabled() for btn in about.links))
         self.assertFalse(about.auto.isChecked())
         self.assertEqual(about.operation, "")
         self.assertIn(helper.APP_VERSION, about.windowTitle() + " ".join(
@@ -1114,6 +1116,13 @@ class DesktopTests(unittest.TestCase):
             about.forget.click()
             self.assertEqual(updates.preferences(self.path), ("", False))
             self.assertFalse(about.auto.isChecked())
+            self.assertFalse(about.action.isEnabled())
+            self.assertEqual(about.save.text(), "恢复官方")
+            about.save.click()
+            self.assertEqual(updates.preferences(self.path), (updates.DEFAULT_REPO, False))
+            self.assertEqual(about.address.text(), updates.DEFAULT_REPO)
+            self.assertTrue(about.action.isEnabled())
+            latest.assert_called_once()
             about.reject()
 
     def test_optional_startup_check_only_announces(self):

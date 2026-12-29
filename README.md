@@ -6,11 +6,13 @@
 
 ![Lord of Trombone 演奏台，初次打开且游戏未启动](docs/console.png)
 
+**Windows x64 下载**　[单文件 EXE](https://github.com/gareth-su/Lord-of-Trombone/releases/download/v0.10.1/Lord-of-Trombone-0.10.1-windows-x64.exe) · [便携 ZIP](https://github.com/gareth-su/Lord-of-Trombone/releases/download/v0.10.1/Lord-of-Trombone-0.10.1-windows-x64.zip) · [版本记录与校验文件](https://github.com/gareth-su/Lord-of-Trombone/releases/latest)
+
 ## 开始第一局
 
 适用于 **Windows x64、Steam 版 Trombone Champ v1.30C**。支持本地自定义曲和创意工坊曲。
 
-1. 双击 **`Lord-of-Trombone-0.10.0-windows-x64.exe`** 打开应用。无需安装 Python、联网安装组件或运行脚本。若使用同名便携 ZIP，请完整解压，双击 `Lord of Trombone.exe`，保留同目录下的 `_internal` 文件夹。
+1. 双击 **`Lord-of-Trombone-0.10.1-windows-x64.exe`** 打开应用。无需安装 Python、联网安装组件或运行脚本。若使用同名便携 ZIP，请完整解压，双击 `Lord of Trombone.exe`，保留同目录下的 `_internal` 文件夹。
 2. 在游戏中将音高控制设为**鼠标绝对位置**，关闭自动吹奏和反向吹奏。默认吹奏键为空格，可在演奏台的「吹奏键」菜单临时更改，和工具页同步。
 3. 选好曲目，停在回车可以触发「开始」的页面。在演奏台选择 **自动演奏**，点击 **开始**，它会切回游戏并按一次回车。请保持游戏在前台，松开鼠标和键盘。
 4. 结束后回面板核对判定、得分和最高连击。需要中断时按 **Esc**。切出游戏、暂停或移动和缩放游戏窗口也会中止跟随，歌曲可能继续播放。
@@ -58,7 +60,7 @@ python tools/check.py
 
 ## 关于与更新
 
-右上角 **帮助 → 关于与更新** 可查看版本和变更记录。默认没有绑定仓库，启动检查关闭。粘贴可信的公开 GitHub 仓库链接，点击 **检查更新** 即可保存来源并查询正式版。需要启动提示时再开启「启动时检查新版本」。发现新版后，右上角帮助图标变为金色感叹号。通过地址旁的 × 可清除来源。
+右上角 **帮助 → 关于与更新** 可查看版本和变更记录。点 **检查更新** 即可查询 `gareth-su/Lord-of-Trombone` 的正式版本。首次使用无需填写地址，启动检查默认关闭。已保存的自定义来源和检查偏好会保留。点地址旁的 × 可清除来源并关闭启动检查，点「恢复官方」可重新使用项目仓库。0.8.0 至 0.10.0 用户可先填写 `gareth-su/Lord-of-Trombone` 再检查更新。
 
 核对发布者、版本和说明，点 **下载更新**。校验成功后手动选择 **重启并更新**。独立版原位替换，旁边保留旧版备份。便携版解压到相邻的新版本目录，保留原版。源码版仅提示，不写入源码。详情见[更新与分发](CONTRIBUTING.md)和[安全与隐私](SECURITY.md)。
 

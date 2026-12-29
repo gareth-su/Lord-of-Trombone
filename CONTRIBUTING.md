@@ -42,21 +42,21 @@ $build = ".\.build-win\Scripts\python.exe"
 
 | dist 下的文件 | 用途 |
 | --- | --- |
-| `Lord-of-Trombone-0.10.0-windows-x64.exe` | 单文件应用，启动时解包到临时目录 |
-| `Lord-of-Trombone-0.10.0-windows-x64.zip` | 完整解压后启动 `Lord of Trombone/Lord of Trombone.exe`，保留相邻的 `_internal` |
-| `Lord-of-Trombone-0.10.0.zip` | 下节单独构建的公开源码，顶层目录为 `Lord-of-Trombone-0.10.0` |
+| `Lord-of-Trombone-0.10.1-windows-x64.exe` | 单文件应用，启动时解包到临时目录 |
+| `Lord-of-Trombone-0.10.1-windows-x64.zip` | 完整解压后启动 `Lord of Trombone/Lord of Trombone.exe`，保留相邻的 `_internal` |
+| `Lord-of-Trombone-0.10.1.zip` | 下节单独构建的公开源码，顶层目录为 `Lord-of-Trombone-0.10.1` |
 | 各文件旁的 `.sha256` | 用 `Get-FileHash -Algorithm SHA256 文件名` 复核 |
 
 打包过程无需启动游戏，未签名，不自动发布。发布前需复核[第三方组件说明](licenses/NOTICE.md)，保留许可文本并随发行版提供对应版本的库源码。使用便携包可替换 `_internal` 下接口兼容的库。另行核实实机行为、签名与校验值，勿把本机私有目录整体上传。
 
 ## 通过 GitHub Releases 分发更新
 
-1. 选择可信的公开仓库，先核验第三方许可、库源码提供方式、构建和校验结果。发布操作独立于构建和检查工作流，仓库地址不随当前程序预置。
-2. 建立正式 Release，标签与程序版本一致，格式为 `v0.10.0` 或 `0.10.0`。指定为最新正式发布，并写好纯文本用户说明。草稿与预发布不参与更新。
+1. 选择可信的公开仓库，先核验第三方许可、库源码提供方式、构建和校验结果。发布操作独立于构建和检查工作流，默认更新源为 `gareth-su/Lord-of-Trombone`。分支项目自行发布时，请核对 `autoplay_updates.DEFAULT_REPO` 和文档下载地址。
+2. 建立正式 Release，标签与程序版本一致，格式为 `v0.10.1` 或 `0.10.1`。指定为最新正式发布，并写好纯文本用户说明。草稿与预发布不参与更新。
 3. 以原名上传上表中的 Windows 单文件与便携包及各自的 `.sha256`。文件名中的版本号不带 `v`。源码 ZIP 单独提供。若签名改变了文件，必须重新计算并验证摘要。
 4. 从隔离目录测试版本提示、取消、下载、校验与重启，同时覆盖更旧版本、相同版本和缺包。验证独立版保留备份、便携版可从原目录回退，用户曲库和设置仍在。
 
-更新器根据用户填写的公开仓库和正式标签构造下载地址。以单文件版为例，地址格式为 `https://github.com/OWNER/REPO/releases/download/v0.10.0/Lord-of-Trombone-0.10.0-windows-x64.exe`。将 `OWNER/REPO` 和标签替换为实际值。便携版匹配同名 ZIP。不要改动 ZIP 内部的目录或程序名。
+更新器根据当前选用的公开仓库和正式标签构造下载地址。以单文件版为例，地址格式为 `https://github.com/OWNER/REPO/releases/download/v0.10.1/Lord-of-Trombone-0.10.1-windows-x64.exe`。将 `OWNER/REPO` 和标签替换为实际值。便携版匹配同名 ZIP。不要改动 ZIP 内部的目录或程序名。
 
 **从 SlidePilot 升级**时，请在发布说明中提醒用户手动下载并启动一次新品牌的应用。0.7.0 的更新器只识别旧文件名，不能直接安装这些新包。0.8.0 起使用新命名检查后续版本。两版共用 `%LOCALAPPDATA%\SlidePilot`，无需复制配置、索引或更新偏好。若仓库地址也有变化，用户需要在「关于与更新」中重新确认来源。
 

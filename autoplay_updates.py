@@ -1,4 +1,4 @@
-"""Manual GitHub Releases updates. Unconfigured builds never contact GitHub."""
+"""GitHub Releases updates. Startup checks require explicit opt-in."""
 
 from __future__ import annotations
 
@@ -25,6 +25,7 @@ from trombone_autoplay import APP_NAME, APP_SLUG, APP_VERSION, write_json
 MAX_BYTES = 160 * 1024 * 1024
 EXE_NAME = APP_NAME + ".exe"
 SETTINGS = "updates.json"
+DEFAULT_REPO = "gareth-su/Lord-of-Trombone"
 VERSION = r"(?:0|[1-9][0-9]{0,7})"
 TAG = re.compile(rf"v?({VERSION}\.{VERSION}\.{VERSION})")
 CDN = {"release-assets.githubusercontent.com", "objects.githubusercontent.com",
@@ -51,6 +52,8 @@ def preferences(folder: Path) -> tuple[str, bool]:
         data = json.loads((folder / SETTINGS).read_text(encoding="utf-8"))
         if isinstance(data, dict) and isinstance(data.get("repo"), str):
             return repository(data["repo"]), data.get("automatic") is True
+    except FileNotFoundError:
+        return DEFAULT_REPO, False
     except (UpdateError, OSError, ValueError, RecursionError):
         pass
     return "", False
@@ -58,12 +61,10 @@ def preferences(folder: Path) -> tuple[str, bool]:
 
 def save_preferences(folder: Path, repo: str, automatic: bool):
     path = folder / SETTINGS
-    if not repo.strip():
-        path.unlink(missing_ok=True)
-        return
-    name = repository(repo)
+    # A cleared source must stay disabled on the next launch.
+    name = repository(repo) if repo.strip() else ""
     folder.mkdir(parents=True, exist_ok=True)
-    write_json(path, {"repo": name, "automatic": automatic})
+    write_json(path, {"repo": name, "automatic": bool(name) and automatic})
 
 
 def distribution() -> str:
