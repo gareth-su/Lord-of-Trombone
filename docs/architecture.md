@@ -65,7 +65,8 @@ Lord of Trombone 沿用旧版 Windows 应用的数据目录，在 `%LOCALAPPDATA
 ## 资源与分发
 
 - [应用图标](../assets/mark.png)、字标、按钮轮廓和曲库缩略图均由项目自行绘制。界面不包含游戏截图、角色或工坊曲目美术。
-- [示例音阶](../examples/simple_scale.tmb) 是随项目提供的合成谱面。文档预览用 [tools/render_docs.py](../tools/render_docs.py) 从空白环境和示例生成。
+- [示例音阶](../examples/simple_scale.tmb) 是随项目提供的合成谱面。[静态截图脚本](../tools/render_docs.py) 只使用空白环境和示例。[首页动图](tour.gif) 通过 Qt 离屏渲染同一个示例，叠加指针演示缩放与查看滑音。动图不含实机演奏。
+- [首页横幅](banner.jpg) 与[分享图](social.jpg) 使用项目字标和原创长号线稿，经生成式绘图工具辅助上色与风格调整。下载按钮沿用应用配色。仓库图片不取自游戏文件。
 - [Windows 构建](../tools/build_windows.py)在公开清单的隔离副本中打包 Python、Qt、程序资源、示例、离线测试与[许可说明](../licenses/NOTICE.md)。两种构建共享同一份依赖清单。启动游戏前恢复 Windows 默认的动态库查找方式，移除应用加入的 Qt 插件搜索路径。制谱管线只在源码包内提供。
 
 ## 适配游戏更新

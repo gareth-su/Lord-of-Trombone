@@ -1,39 +1,51 @@
-name: 故障反馈
-description: 报告启动问题、界面异常或未命中音符
+name: 故障反馈 / Bug report
+description: 启动失败、漏音、界面或更新问题 · Startup, missed notes, UI or update issues
+title: "[Bug] "
 body:
   - type: markdown
     attributes:
       value: |
-        请先移除个人路径、账号、曲名和本机配置。请勿附游戏文件、音频、完整谱面、进程转储或原始追踪文件。
-        涉及安全或隐私的问题请按 SECURITY.md 私下报告。
+        支持中文和英文。请先搜索已有反馈。安全或隐私问题请按 [SECURITY.md](https://github.com/gareth-su/Lord-of-Trombone/blob/main/SECURITY.md) 私下报告。
+        Remove paths, account details and song names. For sensitive reports, follow the private reporting instructions above.
+        请勿上传原始日志、谱面、游戏文件、音频或转储。Do not attach raw logs, charts, game files, audio or dumps.
+  - type: dropdown
+    id: area
+    attributes:
+      label: 出错环节 / Affected area
+      options:
+        - 启动或界面 / Startup or UI
+        - 自动演奏或等待重试 / Playback or retry
+        - 开局时核对 / Chart comparison
+        - 曲库或谱面预览 / Library or preview
+        - 本机环境或诊断 / Detection or diagnostics
+        - 下载或更新 / Downloads or updates
+        - 其他 / Other
+    validations:
+      required: true
   - type: input
     id: versions
     attributes:
-      label: 版本与环境
-      description: 填写 Lord of Trombone 版本、启动方式（单文件、便携包、源码）、Windows 和游戏版本。源码用户请附 Python 版本。可参考「工具 → 检查游戏」结果。
-    validations:
-      required: true
-  - type: dropdown
-    id: feature
-    attributes:
-      label: 使用的功能
-      options:
-        - 启动与界面
-        - 自动演奏
-        - 等待下一局
-        - 开局时核对
-        - 曲库与时间轴
-        - 诊断与其他工具
+      label: 版本与环境 / Versions and environment
+      description: 请写应用版本、EXE 或 ZIP 或源码、Windows 和游戏版本。Include Python for source builds.
+      placeholder: Lord of Trombone 0.10.1 · EXE · Windows 11 x64 · Steam v1.30C
     validations:
       required: true
   - type: textarea
     id: reproduce
     attributes:
-      label: 如何复现
-      description: 描述步骤、预期和实际结果。演奏问题可注明曲目来源类型、帧率、游戏设置、首个异常的曲内时间和五档判定。
+      label: 复现步骤 / Steps to reproduce
+      description: 从哪一步开始？每次都发生吗？Where did you start and how often does it happen?
     validations:
       required: true
   - type: textarea
-    id: checks
+    id: result
     attributes:
-      label: 自检结果或已脱敏的错误信息
+      label: 预期与实际结果 / Expected and actual behavior
+      description: 可附已脱敏的提示原文或自检结论。Include only redacted errors or diagnostic summaries.
+    validations:
+      required: true
+  - type: textarea
+    id: playback
+    attributes:
+      label: 演奏问题补充 / Playback details
+      description: 曲目来源类型、首个异常时间、帧率、控制设置与五档判定。Chart source type, first affected timestamp, FPS, controls and judgment counts.

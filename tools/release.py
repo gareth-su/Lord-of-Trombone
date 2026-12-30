@@ -23,7 +23,7 @@ NAME = f"{APP_NAME.replace(' ', '-')}-{VERSION}"
 # notes should leak into a release, even in a non-Git working directory.
 FILES = tuple(sorted((
     ".gitattributes", ".gitignore", ".github/workflows/checks.yml",
-    ".github/ISSUE_TEMPLATE/bug.yml", ".github/PULL_REQUEST_TEMPLATE.md",
+    ".github/ISSUE_TEMPLATE/bug.yml", ".github/ISSUE_TEMPLATE/feature.yml", ".github/PULL_REQUEST_TEMPLATE.md",
     "README.md", "README.en.md", "CHANGELOG.md", "LICENSE", "CONTRIBUTING.md", "SECURITY.md",
     "使用指南.md", "弹窗应用操作指南.md", "每次演奏新歌流程.md",
     "docs/architecture.md", "docs/chart-drafts.md", "docs/validation.md",
@@ -42,12 +42,20 @@ FILES = tuple(sorted((
     "setup_app.bat", "launch_app.bat", "autoplay_menu.bat", "launch_game.bat", "list_charts.bat",
     "auto_chart.bat", "preview_example.bat",
     "assets/mark.png", "docs/console.png", "docs/preview.png",
+    "docs/banner.jpg", "docs/social.jpg", "docs/exe.png", "docs/zip.png", "docs/tour.gif",
 )))
 
 # Flag common accidental inclusions in documentation and code, never inspect
 # or enumerate private directories looking for files to include.
 PRIVATE = re.compile(r"(?i)[a-z]:[\\/]+(?:users|documents and settings|steamlibrary)[\\/]|"
                      r"(?:gh[pousr]_[A-Za-z0-9]{32,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)")
+
+
+IMAGE_HEADERS = {
+    ".png": (b"\x89PNG\r\n\x1a\n",),
+    ".jpg": (b"\xff\xd8\xff",),
+    ".gif": (b"GIF87a", b"GIF89a"),
+}
 
 
 def source_bytes(root: Path, name: str) -> bytes:
@@ -60,9 +68,9 @@ def source_bytes(root: Path, name: str) -> bytes:
     if any(p.is_symlink() for p in (path, *path.parents) if p.is_relative_to(root)):
         raise ValueError(f"Links are not allowed: {name}")
     data = path.read_bytes()
-    if name.endswith(".png"):
-        if not data.startswith(b"\x89PNG\r\n\x1a\n"):
-            raise ValueError(f"Not a PNG: {name}")
+    if rel.suffix in IMAGE_HEADERS:
+        if not data.startswith(IMAGE_HEADERS[rel.suffix]):
+            raise ValueError(f"Invalid image header: {name}")
         return data
     text = data.decode("utf-8-sig").replace("\r\n", "\n")
     if PRIVATE.search(text) or "\x00" in text:
@@ -79,7 +87,7 @@ def archive_bytes(root=ROOT) -> bytes:
             info = ZipInfo(f"{NAME}/{name}", (2026, 1, 1, 0, 0, 0))
             info.create_system = 3
             info.external_attr = (stat.S_IFREG | 0o644) << 16
-            compression = ZIP_STORED if name.endswith(".png") else ZIP_DEFLATED
+            compression = ZIP_STORED if PurePosixPath(name).suffix in IMAGE_HEADERS else ZIP_DEFLATED
             archive.writestr(info, source_bytes(root, name), compress_type=compression, compresslevel=9)
     return data.getvalue()
 

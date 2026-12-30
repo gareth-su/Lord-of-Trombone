@@ -62,6 +62,8 @@ $build = ".\.build-win\Scripts\python.exe"
 
 应用读取 [GitHub 最新发布接口](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)，支持 [GitHub 发布资产](https://docs.github.com/en/rest/releases/assets) 的 SHA-256 摘要或同名校验文件。两者同时存在时必须一致。单个下载不超过 160 MiB。应用不请求 GitHub 凭据，无需添加个人令牌。
 
+发布新版本时，同时更新[中文首页](README.md)和[英文首页](README.en.md)的版本号、EXE 与 ZIP 链接。确认两组下载地址与已发布附件逐字对应。更新演示时请仅使用空白环境和自带示例，保留静态图入口。发布说明也会在应用内以纯文本展示，避免依赖图片和表格。
+
 ## 构建和复核源码包
 
 ```powershell
@@ -71,6 +73,8 @@ python tools/release.py --verify
 ```
 
 命令在 `dist/` 生成带版本号的 ZIP 与 SHA-256 校验文件，验证文件名、内容和摘要。脚本不推送、不联网、不递归打包工作目录。同名制品不同内容时默认停止，可用 `--out 新目录`。确认只更新本地生成物时再用 `--replace`。发新版时同步更新 `trombone_autoplay.py` 的 `APP_VERSION`、`tools/release.py` 的 `VERSION` 和 [CHANGELOG](CHANGELOG.md)。版本一致性由测试检查。
+
+复核已发布的源码 ZIP 时，请使用该版本标签的脚本和源码。主分支更新文档或图片后，即使应用版本相同，源码包摘要也会变化。
 
 仓库默认忽略所有未批准的文件。新增应公开的源码、文档或素材时，同时修改 `tools/release.py` 的 `FILES` 与 `.gitignore` 的精确例外，检查 `git status` 和 `git diff --cached`。不要强制添加个人配置、曲库、报告、音频、封面、私人截图或转储。报告安全问题请参考[安全与隐私](SECURITY.md)。
 

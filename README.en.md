@@ -1,20 +1,82 @@
-# Lord of Trombone
+<p align="center">
+  <img src="docs/banner.jpg" width="100%" alt="Lord of Trombone">
+</p>
 
-[简体中文](README.md) · [User guide (Chinese)](弹窗应用操作指南.md) · [CLI (Chinese)](使用指南.md) · [Validation](docs/validation.md)
+<p align="center">
+  <a href="README.md">简体中文</a> · <b>English</b>
+  &nbsp; / &nbsp; <a href="https://github.com/gareth-su/Lord-of-Trombone/releases/latest">Releases & checksums</a>
+  &nbsp; / &nbsp; <a href="https://github.com/gareth-su/Lord-of-Trombone/issues/new/choose">Feedback</a>
+</p>
 
-Lord of Trombone follows a local custom or Steam Workshop song in Trombone Champ. Choose the song in the game and select **自动演奏** and click **开始** in the console. The player reads the active chart and game clock to control pitch, articulation and breathing. It aligns the first note automatically.
+<p align="center">
+  <strong>Autoplay and chart preview for Trombone Champ.</strong><br>
+  Pick a custom or Workshop song in the game. The player follows the game clock from the first note.
+</p>
 
-![The Chinese desktop console on first launch](docs/console.png)
+<p align="center">
+  <a href="https://github.com/gareth-su/Lord-of-Trombone/releases/download/v0.10.1/Lord-of-Trombone-0.10.1-windows-x64.exe"><img src="docs/exe.png" width="32%" alt="Download standalone EXE"></a>&nbsp;&nbsp;
+  <a href="https://github.com/gareth-su/Lord-of-Trombone/releases/download/v0.10.1/Lord-of-Trombone-0.10.1-windows-x64.zip"><img src="docs/zip.png" width="32%" alt="Download portable ZIP"></a>
+  <br>
+  <sub>v0.10.1 &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp; Steam v1.30C &nbsp; · &nbsp; Chinese UI</sub>
+</p>
 
-**Windows x64** · [Standalone EXE](https://github.com/gareth-su/Lord-of-Trombone/releases/download/v0.10.1/Lord-of-Trombone-0.10.1-windows-x64.exe) · [Portable ZIP](https://github.com/gareth-su/Lord-of-Trombone/releases/download/v0.10.1/Lord-of-Trombone-0.10.1-windows-x64.zip) · [Releases and checksums](https://github.com/gareth-su/Lord-of-Trombone/releases/latest)
+## Play your first song
 
-## Requirements and setup
+1. **Open the app.** Double-click the yellow **EXE** download. No Python installation is needed. For the **ZIP**, extract the entire folder, then run `Lord of Trombone.exe` with `_internal` beside it. The Windows builds are unsigned. Verify the publisher and compare the file with its matching `.sha256`.
+2. **Set up the game.** Use absolute mouse position for pitch. Turn off automatic and inverted blowing. If you use a key other than Space, choose the same key under **吹奏键** on the console.
+3. **Pick a song in the game.** Stop where Enter starts the song. In the console, choose **自动演奏 → 开始** (Autoplay → Start). The app returns to the game and presses Enter once. Leave the game in focus and take your hands off the mouse and keyboard. You can start while the library is scanning.
 
-- Windows x64 and the verified Steam build of Trombone Champ v1.30C.
-- Open **`Lord-of-Trombone-0.10.1-windows-x64.exe`** directly. No Python installation is required. For the portable ZIP, extract the entire folder and run `Lord of Trombone.exe` next to `_internal`. These builds are unsigned. Verify SHA-256 against a trusted source. See [third-party notices](licenses/NOTICE.md).
-- Both builds use `%LOCALAPPDATA%\SlidePilot` for the optional `config.json` and the private `charts_index.json`. The app builds the index automatically. No file migration is needed. Open the new app manually when upgrading from SlidePilot. Older clients only recognize assets under the old name.
-- For source development use 64-bit Python 3.11–3.14. Run [setup_app.bat](setup_app.bat) once, then [launch_app.bat](launch_app.bat). See [Windows builds](CONTRIBUTING.md) for packaging.
-- The command-line player uses the Python standard library. Run from the project root. These checks work without the game.
+Press <kbd>Esc</kbd> to stop following. Switching away, pausing, moving or resizing the game window can also stop the player. The song may continue in the game.
+
+> Use only for personal practice where automated input is allowed. The game can record scores and rewards. Keep automated scores out of competitions and never submit them as human play.
+
+[Console screenshot](docs/console.png) · [Test results and known limits](docs/validation.md) · [Full guide in Chinese](弹窗应用操作指南.md)
+
+## Zoom in on the last two seconds
+
+Open **曲库 → 查看示例** (Library → Sample) without launching the game. The last note of the bundled scale slides from E4 to C5 in 750 ms. Previewing a chart never starts playback.
+
+![Open the bundled scale, zoom to two seconds, drag the overview and inspect the final slide](docs/tour.gif)
+
+Scroll to zoom, drag the overview to move and hover to inspect a note. Yellow marks regular notes, mint marks slides and coral marks notes up to 120 ms long. [Still image of the chart](docs/preview.png)
+
+## Find your way around the Chinese UI
+
+| Task | Controls |
+| --- | --- |
+| Start the song yourself | **等待下一局 → 开始等待**, then start in the game |
+| Retry the same chart | Click **等待重试** after results, then Retry in the game within 120 seconds |
+| Compare a local TMB with the game | Select **开局时核对** in the preview. A mismatch stops blowing after the game starts |
+| Find newly installed charts | **曲库 → 扫描曲库** rescans the library. **工具 → 本机环境** lets you detect or choose folders |
+| Diagnose a failed start | **工具 → 检查游戏** checks version and read access. <kbd>F1</kbd> opens the offline guide |
+| Reduce motion | Open the question mark menu and select **减少动效（本次）** for this session |
+
+<details>
+<summary><strong>Library, settings and updates</strong></summary>
+
+The first launch locates Steam, the game and chart folders. Later launches show the cached library and check for changes in the background. Scans pause during play. Settings and the index stay in `%LOCALAPPDATA%\SlidePilot`. Manual locations and the most recent chart folder are stored locally in `locations.json`.
+
+Open **帮助 → 关于与更新 → 检查更新** to check for stable releases. The default repository is `gareth-su/Lord-of-Trombone`. Startup checks are off by default. Custom sources are preserved. Clear the source and choose **恢复官方** to restore the default. For versions 0.8.0 through 0.10.0, enter the repository name manually. For SlidePilot 0.7.0 or earlier, download the new app yourself.
+
+Verify the publisher before choosing **下载更新** (Download). After SHA-256 verification, select **重启并更新** (Restart and update). The standalone build keeps a backup. The portable build starts in a new sibling folder. The source edition only checks for updates. [Rollback instructions](SECURITY.md)
+
+</details>
+
+<details>
+<summary><strong>How synchronization works and what affects accuracy</strong></summary>
+
+While idle, the console only checks for the game window. At start it verifies the game version and reads the chart, clock, controls and judgments from the game process. It sends Windows mouse and keyboard input for pitch, blowing and breathing. It stops on unsupported versions and never writes to game memory, scores or saves.
+
+Frame drops, input settings and malformed charts can affect accuracy. A perfect result requires complete results, every judgment marked perfect and a successful exit. [Architecture](docs/architecture.md) · [Known counterexamples](docs/validation.md)
+
+The player has no telemetry and never uploads your library, logs or scores. Update requests disclose your IP address, repository and app version to GitHub. The separate [chart drafting tool](docs/chart-drafts.md) can download models. Remove private paths, song names and account details from reports. [Security and privacy](SECURITY.md)
+
+</details>
+
+<details>
+<summary><strong>Run from source</strong></summary>
+
+From the repository root with 64-bit Python 3.11–3.14, these checks use only the standard library.
 
 ```powershell
 python trombone_autoplay.py preview examples/simple_scale.tmb
@@ -22,41 +84,12 @@ python trombone_autoplay.py follow --dry-run
 python tools/check.py
 ```
 
-## Play a song
+For the desktop app, install dependencies with [setup_app.bat](setup_app.bat), then use [launch_app.bat](launch_app.bat). The [terminal menu](autoplay_menu.bat) and [CLI guide](使用指南.md) cover indexing, diagnostics and playback.
 
-1. Use absolute mouse positioning for pitch. Turn off automatic and reverse blowing. The default blow key is Space. Use **吹奏键** on the console or **工具 → 本次吹奏键** to change it for the current session.
-2. Select a custom song and leave the game where Enter starts it. Select **自动演奏**, then click **开始**, or run `python trombone_autoplay.py follow`. The player focuses the verified window and sends one Enter.
-3. Keep the game in the foreground. Press **Esc** to stop. Leaving, pausing, resizing or moving the game window can also end the task. The song may continue in the game.
-4. Check the console for the five judgment counts, score and highest combo. To replay from the results screen, click **等待重试** or run `python trombone_autoplay.py follow --wait-for-game --timeout 120`. Click Retry in the game within two minutes.
+</details>
 
-Drag the crown title bar to move the window. Double-click it to maximize or restore. To reduce animation for this session, choose **减少动效（本次）** in the question mark menu. Background motion pauses during playback and while the app is inactive.
+## Contribute
 
-Skip the setup tips for this session with **本次跳过**. Choosing **不再提示** saves this preference in `onboarding.json`. Reopen the instructions from **帮助 → 游戏设置指引**. If playback stops, the console shows the reason and a suggested action. Switching to Space applies only to this session. The highlighted retry button waits for you to start a new round in the game.
+[Report a bug or suggest a feature](https://github.com/gareth-su/Lord-of-Trombone/issues/new/choose) · [Build and contribute](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Security reports](SECURITY.md)
 
-For a manual start, select **等待下一局** and click **开始等待** before starting the song in the game. The left panel shows measured song time during playback and the perfect judgment rate after a complete run. Once the setup tips are dismissed, the console provides shortcuts to the sample, local files and the compatibility check.
-
-## Inspect charts
-
-Open **曲库 → 查看示例** to inspect the bundled scale offline. Wider notes show pitch names. Hover for pitch and duration, drag to move or scroll to zoom. Short notes of up to 120 ms are coral. **开局时核对** on a local TMB preview selects a one-time comparison against the game chart. Choose the same song in the game. A mismatch stops the player before blowing, though the game may already have started.
-
-![Offline preview of the bundled example](docs/preview.png)
-
-The app locates Steam and the game on startup. Open **工具 → 本机环境** to view folders, run detection again or pick a location. Choose **恢复自动** to clear a manual selection without deleting any files. The file picker starts in the last folder used to open a chart successfully, then tries custom songs, Workshop and Documents in order. Manual selections and the last folder stay in the local `locations.json` file.
-
-The first launch discovers custom and Workshop charts. Later launches display the cached list immediately and check for additions, edits and removals in the background. Playback takes priority. To refresh during a session, use **曲库 → 扫描曲库**. Playback works without the library. `python trombone_autoplay.py list --summary-only` builds a private local index. `python trombone_autoplay.py play 1 --auto-sync` checks the chart with ID 1 in that index. Run `python trombone_autoplay.py doctor` to verify the running game and read access without focusing it or sending input.
-
-## About and updates
-
-Open **帮助 → 关于与更新** and select **检查更新**. The default source is `gareth-su/Lord-of-Trombone`. Custom sources are preserved. Clear the current source with × and select **恢复官方** to restore the project repository. Users of 0.8.0 through 0.10.0 can enter the repository name manually. Startup checks are off by default and only notify you. Select **下载更新** to download a matching stable release, then **重启并更新** after SHA-256 verification. The standalone build keeps a backup, the portable build starts in a sibling folder, and the source edition only checks for updates. Verify the owner independently. The checksum does not authenticate the publisher.
-
-The help menu also provides offline license texts, permissions, the local data folder and an option to clear only the chart index. Update requests disclose the repository, your IP address and the app version to GitHub. Disabling or removing the update source has no effect on playback.
-
-## Scope and limits
-
-The player reads the supported game process and sends ordinary Windows input. It does not modify game memory or saves. **The game may record scores and rewards.** Use it only for permitted personal practice. Do not submit automated scores as human play.
-
-A perfect result requires every judgment and a successful exit. Timing issues, frame drops and malformed charts can affect accuracy. See the [historical game results and limits](docs/validation.md). Version 0.2.0 removes manual alignment, cursor calibration and screen-based synchronization. Only `input_mode` is read from existing player settings.
-
-The source archive omits private settings, song libraries, audio and game assets. The player has no telemetry. The separate [chart drafting tool](docs/chart-drafts.md) can download models.
-
-Project code is available under the [MIT license](LICENSE). Third-party dependencies retain their own licenses. Lord of Trombone is an independent project unaffiliated with the game developer or Steam. See [contributing](CONTRIBUTING.md) and [security](SECURITY.md).
+Code is licensed under [MIT](LICENSE). Windows builds include [third-party notices](licenses/NOTICE.md). This independent project is unaffiliated with the game developer or Steam. The source package excludes game files, personal libraries and audio.

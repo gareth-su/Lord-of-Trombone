@@ -1,0 +1,29 @@
+name: 功能建议 / Feature request
+description: 说说哪一步可以更顺手 · Suggest a change to your workflow
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        支持中文和英文。请先搜索已有反馈。安全或隐私问题请按 [SECURITY.md](https://github.com/gareth-su/Lord-of-Trombone/blob/main/SECURITY.md) 私下报告。
+        Remove paths, account details and song names. For sensitive reports, follow the private reporting instructions above.
+        请勿上传原始日志、谱面、游戏文件、音频或转储。Do not attach raw logs, charts, game files, audio or dumps.
+  - type: textarea
+    id: goal
+    attributes:
+      label: 你想完成什么？ / What are you trying to do?
+      description: 描述当时的操作和遇到的不便。Which step gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 希望发生什么？ / What would help?
+      description: 举个例子说明改进后怎样才算好用。Give an example of a successful outcome.
+    validations:
+      required: true
+  - type: textarea
+    id: alternative
+    attributes:
+      label: 现在怎么解决？ / Current workaround
+      description: 可以补充替代方案、使用频率或无障碍需求。Alternatives, frequency or accessibility needs are welcome.

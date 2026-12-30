@@ -97,12 +97,22 @@ class ReleaseTests(unittest.TestCase):
                 if "/" not in name:
                     self.assertIn(b"tools\\find_python.bat", payload)
 
+    def test_reject_text_disguised_as_document_art(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for extension in (".jpg", ".gif", ".png"):
+                name = "cover" + extension
+                Path(tmp, name).write_bytes(b"plain text")
+                with self.assertRaisesRegex(ValueError, "Invalid image header"):
+                    release.source_bytes(Path(tmp), name)
+
     def test_no_broken_local_document_links(self):
         for name in release.FILES:
             if not name.endswith(".md"):
                 continue
             text = (release.ROOT / name).read_text(encoding="utf-8")
-            for link in re.findall(r"\]\(([^)\n]+)\)", text):
+            links = re.findall(r"\]\(([^)\n]+)\)", text)
+            links.extend(re.findall(r'(?:href|src)="([^"]+)"', text))
+            for link in links:
                 if link.startswith(("https://", "#")):
                     continue
                 rel = Path(name).parent / link.partition("#")[0]
