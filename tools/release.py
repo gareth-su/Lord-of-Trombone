@@ -45,6 +45,7 @@ FILES = (
     "docs/images/banner.jpg",
     "docs/images/console.png",
     "docs/images/exe.png",
+    "docs/images/library.png",
     "docs/images/preview.png",
     "docs/images/social.jpg",
     "docs/images/tour.gif",
