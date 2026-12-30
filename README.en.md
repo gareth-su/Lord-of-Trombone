@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.jpg" width="100%" alt="Lord of Trombone">
+  <img src="docs/images/banner.jpg" width="100%" alt="Lord of Trombone">
 </p>
 
 <p align="center">
@@ -14,10 +14,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/gareth-su/Lord-of-Trombone/releases/download/v0.10.1/Lord-of-Trombone-0.10.1-windows-x64.exe"><img src="docs/exe.png" width="32%" alt="Download standalone EXE"></a>&nbsp;&nbsp;
-  <a href="https://github.com/gareth-su/Lord-of-Trombone/releases/download/v0.10.1/Lord-of-Trombone-0.10.1-windows-x64.zip"><img src="docs/zip.png" width="32%" alt="Download portable ZIP"></a>
+  <a href="https://github.com/gareth-su/Lord-of-Trombone/releases/download/v0.11.0/Lord-of-Trombone-0.11.0-windows-x64.exe"><img src="docs/images/exe.png" width="32%" alt="Download standalone EXE"></a>&nbsp;&nbsp;
+  <a href="https://github.com/gareth-su/Lord-of-Trombone/releases/download/v0.11.0/Lord-of-Trombone-0.11.0-windows-x64.zip"><img src="docs/images/zip.png" width="32%" alt="Download portable ZIP"></a>
   <br>
-  <sub>v0.10.1 &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp; Steam v1.30C &nbsp; · &nbsp; Chinese UI</sub>
+  <sub>v0.11.0 &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp; Steam v1.30C &nbsp; · &nbsp; Chinese UI</sub>
 </p>
 
 ## Play your first song
@@ -30,15 +30,15 @@ Press <kbd>Esc</kbd> to stop following. Switching away, pausing, moving or resiz
 
 > Use only for personal practice where automated input is allowed. The game can record scores and rewards. Keep automated scores out of competitions and never submit them as human play.
 
-[Console screenshot](docs/console.png) · [Test results and known limits](docs/validation.md) · [Full guide in Chinese](弹窗应用操作指南.md)
+[Console screenshot](docs/images/console.png) · [Test results and known limits](docs/development/validation.md) · [Full guide in Chinese](docs/guides/弹窗应用操作指南.md)
 
 ## Zoom in on the last two seconds
 
 Open **曲库 → 查看示例** (Library → Sample) without launching the game. The last note of the bundled scale slides from E4 to C5 in 750 ms. Previewing a chart never starts playback.
 
-![Open the bundled scale, zoom to two seconds, drag the overview and inspect the final slide](docs/tour.gif)
+![Open the bundled scale, zoom to two seconds, drag the overview and inspect the final slide](docs/images/tour.gif)
 
-Scroll to zoom, drag the overview to move and hover to inspect a note. Yellow marks regular notes, mint marks slides and coral marks notes up to 120 ms long. [Still image of the chart](docs/preview.png)
+Scroll to zoom, drag the overview to move and hover to inspect a note. Yellow marks regular notes, mint marks slides and coral marks notes up to 120 ms long. [Still image of the chart](docs/images/preview.png)
 
 ## Find your way around the Chinese UI
 
@@ -67,9 +67,9 @@ Verify the publisher before choosing **下载更新** (Download). After SHA-256 
 
 While idle, the console only checks for the game window. At start it verifies the game version and reads the chart, clock, controls and judgments from the game process. It sends Windows mouse and keyboard input for pitch, blowing and breathing. It stops on unsupported versions and never writes to game memory, scores or saves.
 
-Frame drops, input settings and malformed charts can affect accuracy. A perfect result requires complete results, every judgment marked perfect and a successful exit. [Architecture](docs/architecture.md) · [Known counterexamples](docs/validation.md)
+Frame drops, input settings and malformed charts can affect accuracy. A perfect result requires complete results, every judgment marked perfect and a successful exit. [Architecture](docs/development/architecture.md) · [Known counterexamples](docs/development/validation.md)
 
-The player has no telemetry and never uploads your library, logs or scores. Update requests disclose your IP address, repository and app version to GitHub. The separate [chart drafting tool](docs/chart-drafts.md) can download models. Remove private paths, song names and account details from reports. [Security and privacy](SECURITY.md)
+The player has no telemetry and never uploads your library, logs or scores. Update requests disclose your IP address, repository and app version to GitHub. The separate [chart drafting tool](docs/development/chart-drafts.md) can download models. Remove private paths, song names and account details from reports. [Security and privacy](SECURITY.md)
 
 </details>
 
@@ -79,12 +79,12 @@ The player has no telemetry and never uploads your library, logs or scores. Upda
 From the repository root with 64-bit Python 3.11–3.14, these checks use only the standard library.
 
 ```powershell
-python trombone_autoplay.py preview examples/simple_scale.tmb
-python trombone_autoplay.py follow --dry-run
+python src/cli.py preview examples/simple_scale.tmb
+python src/cli.py follow --dry-run
 python tools/check.py
 ```
 
-For the desktop app, install dependencies with [setup_app.bat](setup_app.bat), then use [launch_app.bat](launch_app.bat). The [terminal menu](autoplay_menu.bat) and [CLI guide](使用指南.md) cover indexing, diagnostics and playback.
+For the desktop app, install dependencies with [scripts/setup_app.bat](scripts/setup_app.bat), then use [scripts/launch_app.bat](scripts/launch_app.bat). The [CLI guide](docs/guides/使用指南.md) covers indexing, diagnostics and playback.
 
 </details>
 

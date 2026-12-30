@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.jpg" width="100%" alt="Lord of Trombone">
+  <img src="docs/images/banner.jpg" width="100%" alt="Lord of Trombone">
 </p>
 
 <p align="center">
@@ -14,10 +14,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/gareth-su/Lord-of-Trombone/releases/download/v0.10.1/Lord-of-Trombone-0.10.1-windows-x64.exe"><img src="docs/exe.png" width="32%" alt="下载独立版 EXE"></a>&nbsp;&nbsp;
-  <a href="https://github.com/gareth-su/Lord-of-Trombone/releases/download/v0.10.1/Lord-of-Trombone-0.10.1-windows-x64.zip"><img src="docs/zip.png" width="32%" alt="下载便携版 ZIP"></a>
+  <a href="https://github.com/gareth-su/Lord-of-Trombone/releases/download/v0.11.0/Lord-of-Trombone-0.11.0-windows-x64.exe"><img src="docs/images/exe.png" width="32%" alt="下载独立版 EXE"></a>&nbsp;&nbsp;
+  <a href="https://github.com/gareth-su/Lord-of-Trombone/releases/download/v0.11.0/Lord-of-Trombone-0.11.0-windows-x64.zip"><img src="docs/images/zip.png" width="32%" alt="下载便携版 ZIP"></a>
   <br>
-  <sub>v0.10.1 &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp; Steam v1.30C &nbsp; · &nbsp; 中文界面</sub>
+  <sub>v0.11.0 &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp; Steam v1.30C &nbsp; · &nbsp; 中文界面</sub>
 </p>
 
 ## 第一局
@@ -30,15 +30,15 @@
 
 > 仅用于允许自动输入的个人练习。游戏会按自身规则记录成绩和奖励。请勿用于竞赛或把自动演奏成绩作为手工成绩提交。
 
-[一局速查](每次演奏新歌流程.md) · [面板指南](弹窗应用操作指南.md) · [演奏台静态图](docs/console.png) · [实测记录与限制](docs/validation.md)
+[一局速查](docs/guides/每次演奏新歌流程.md) · [面板指南](docs/guides/弹窗应用操作指南.md) · [演奏台静态图](docs/images/console.png) · [实测记录与限制](docs/development/validation.md)
 
 ## 放大最后两秒，看看滑音怎么走
 
 打开 **曲库 → 查看示例**，不用启动游戏。示例音阶的最后一个音从 E4 滑到 C5，历时 750 毫秒。预览只读，不会触发演奏。
 
-![在曲库打开示例，切到两秒视图，拖动底部概览查看末尾滑音的音高与时值](docs/tour.gif)
+![在曲库打开示例，切到两秒视图，拖动底部概览查看末尾滑音的音高与时值](docs/images/tour.gif)
 
-滚轮缩放，拖动下方概览定位，指向音符查看详情。黄色是普通音，绿色是滑音，红色标出不超过 120 毫秒的短音。[查看静态谱面](docs/preview.png)
+滚轮缩放，拖动下方概览定位，指向音符查看详情。黄色是普通音，绿色是滑音，红色标出不超过 120 毫秒的短音。[查看静态谱面](docs/images/preview.png)
 
 ## 演奏台速查
 
@@ -67,9 +67,9 @@
 
 面板空闲时只检测游戏窗口。开始后核验游戏版本，以只读权限读取谱面、时钟、输入设置和判定，通过 Windows 鼠标与键盘控制音高、吹奏和换气。版本不匹配时停止。工具不写入游戏内存、分数或存档。
 
-帧率、卡顿、设置和谱面质量都会影响结果。只有收到完整结算、全部判定为完美且任务正常退出时，面板才显示「全曲完美」。[实现结构](docs/architecture.md) · [已知反例](docs/validation.md)
+帧率、卡顿、设置和谱面质量都会影响结果。只有收到完整结算、全部判定为完美且任务正常退出时，面板才显示「全曲完美」。[实现结构](docs/development/architecture.md) · [已知反例](docs/development/validation.md)
 
-演奏器无遥测，不上传日志、曲库或成绩。检查和下载更新会连接 GitHub。独立的[制谱草稿工具](docs/chart-drafts.md)可能按需下载模型。提交反馈前请移除个人路径、曲名和账号信息。[安全与隐私](SECURITY.md)
+演奏器无遥测，不上传日志、曲库或成绩。检查和下载更新会连接 GitHub。独立的[制谱草稿工具](docs/development/chart-drafts.md)可能按需下载模型。提交反馈前请移除个人路径、曲名和账号信息。[安全与隐私](SECURITY.md)
 
 </details>
 
@@ -79,12 +79,12 @@
 在项目根目录用 64 位 Python 3.11–3.14 运行以下命令，只需标准库。
 
 ```powershell
-python trombone_autoplay.py preview examples/simple_scale.tmb
-python trombone_autoplay.py follow --dry-run
+python src/cli.py preview examples/simple_scale.tmb
+python src/cli.py follow --dry-run
 python tools/check.py
 ```
 
-首次启动桌面版运行 [setup_app.bat](setup_app.bat) 安装依赖，之后用 [launch_app.bat](launch_app.bat)。也可打开[终端菜单](autoplay_menu.bat)。[命令行指南](使用指南.md)覆盖曲库索引、诊断和演奏命令。
+首次启动桌面版运行 [scripts/setup_app.bat](scripts/setup_app.bat) 安装依赖，之后用 [scripts/launch_app.bat](scripts/launch_app.bat)。[命令行指南](docs/guides/使用指南.md)覆盖曲库索引、诊断和演奏命令。
 
 </details>
 

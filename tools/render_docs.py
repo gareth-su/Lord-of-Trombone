@@ -15,13 +15,14 @@ def render(folder: Path) -> None:
     os.environ["QT_QPA_PLATFORM"] = "offscreen"
     os.environ["QT_SCALE_FACTOR"] = "1"
     sys.path.insert(0, str(ROOT))
-    import autoplay_app
-    from test_desktop import offscreen_app
+    sys.path.insert(0, str(ROOT / "src"))
+    from lord_of_trombone import app as desktop
+    from tests.test_desktop import offscreen_app
 
     app = offscreen_app()
     folder.mkdir(exist_ok=True, parents=True)
-    with tempfile.TemporaryDirectory() as tmp, patch.object(autoplay_app, "game_window", return_value=None):
-        panel = autoplay_app.AutoplayApp(Path(tmp), auto_scan=False)
+    with tempfile.TemporaryDirectory() as tmp, patch.object(desktop, "game_window", return_value=None):
+        panel = desktop.AutoplayApp(Path(tmp), auto_scan=False)
         panel.motion.set_enabled(False)
         panel.resize(1120, 766)
         panel.show()
@@ -43,4 +44,4 @@ def render(folder: Path) -> None:
 
 
 if __name__ == "__main__":
-    render(Path(sys.argv[1]) if len(sys.argv) == 2 else ROOT / "docs")
+    render(Path(sys.argv[1]) if len(sys.argv) == 2 else ROOT / "docs" / "images")

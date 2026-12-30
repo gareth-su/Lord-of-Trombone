@@ -27,7 +27,7 @@ body:
     attributes:
       label: 版本与环境 / Versions and environment
       description: 请写应用版本、EXE 或 ZIP 或源码、Windows 和游戏版本。Include Python for source builds.
-      placeholder: Lord of Trombone 0.10.1 · EXE · Windows 11 x64 · Steam v1.30C
+      placeholder: Lord of Trombone 0.11.0 · EXE · Windows 11 x64 · Steam v1.30C
     validations:
       required: true
   - type: textarea

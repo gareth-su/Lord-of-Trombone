@@ -4,14 +4,15 @@ from pathlib import Path
 root = Path(SPECPATH).parent
 app_name = 'Lord of Trombone'
 data = [(str(root / name), str(Path(name).parent)) for name in (
-    'assets/mark.png', '弹窗应用操作指南.md', 'CHANGELOG.md', 'examples/simple_scale.tmb', 'LICENSE',
+    'assets/mark.png', 'docs/guides/弹窗应用操作指南.md', 'CHANGELOG.md', 'examples/simple_scale.tmb', 'LICENSE',
 )]
 data.append((str(root / 'licenses'), 'licenses'))
 a = Analysis(
-    [str(root / 'autoplay_windows.py')],
+    [str(root / 'src/desktop.py')],
+    pathex=[str(root), str(root / "src")],
     datas=data,
-    hiddenimports=['test_autoplay_core', 'test_live_player', 'test_desktop'],
-    excludes=['numpy', 'PIL', 'tkinter', 'trombone_chart_pipeline'],
+    hiddenimports=['tests.test_autoplay_core', 'tests.test_live_player', 'tests.test_desktop'],
+    excludes=['numpy', 'PIL', 'tkinter', 'tools.chart_drafts'],
 )
 # The widget UI uses native raster drawing, SVG paths and Qt's built-in PNG decoder.
 def used(name):

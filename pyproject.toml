@@ -1,0 +1,30 @@
+[project]
+name = "lord-of-trombone"
+version = "0.11.0"
+description = "Desktop autoplay and chart preview for Trombone Champ on Windows"
+requires-python = ">=3.11"
+license = "MIT"
+readme = "README.en.md"
+
+[dependency-groups]
+# The command line and player use only the standard library.
+ui = ["PySide6-Essentials==6.12.1", "truststore==0.10.5"]
+test = [{include-group = "ui"}, "numpy>=1.26,<3", "ruff==0.17.8"]
+build = [
+    {include-group = "ui"},
+    "pyinstaller==6.22.3",
+    "pyinstaller-hooks-contrib==2026.11",
+    "pillow==13.0.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py311"
+line-length = 112
+src = ["src", "."]
+extend-exclude = ["dist", ".build-win"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

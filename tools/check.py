@@ -15,7 +15,7 @@ from release import NAME, build
 SUITE = """
 import sys
 import unittest
-suite = unittest.defaultTestLoader.discover('.', 'test_*.py')
+suite = unittest.defaultTestLoader.discover('tests', 'test_*.py', top_level_dir='.')
 result = unittest.TextTestRunner().run(suite)
 if not result.testsRun or not result.wasSuccessful():
     sys.exit(1)
@@ -41,14 +41,14 @@ def check(full=False):
             subprocess.run(args, cwd=root, env=env, check=True, timeout=120)
 
         run(sys.executable, "-c", SUITE, "full" if full else "core")
-        run(sys.executable, "trombone_autoplay.py", "preview", "examples/simple_scale.tmb", "--limit", "1")
-        run(sys.executable, "trombone_chart_pipeline.py", "generate", "--help")
+        run(sys.executable, "src/cli.py", "--version")
+        run(sys.executable, "src/cli.py", "preview", "examples/simple_scale.tmb", "--limit", "1")
+        run(sys.executable, "tools/chart_drafts.py", "generate", "--help")
         if os.name == "nt":
-            run(sys.executable, "trombone_autoplay.py", "follow", "--dry-run")
-            run(sys.executable, "trombone_autoplay.py", "play", "examples/simple_scale.tmb", "--auto-sync", "--dry-run")
-            run("cmd.exe", "/d", "/c", "preview_example.bat")
+            run(sys.executable, "src/cli.py", "follow", "--dry-run")
+            run(sys.executable, "src/cli.py", "play", "examples/simple_scale.tmb", "--auto-sync", "--dry-run")
             if full:
-                run("cmd.exe", "/d", "/c", "launch_app.bat", "--check")
+                run("cmd.exe", "/d", "/c", "scripts\\launch_app.bat", "--check")
         for file in ("config.json", "charts_index.json", "排查报告.txt"):
             if (root / file).exists():
                 raise RuntimeError(f"A read-only test wrote {file}")

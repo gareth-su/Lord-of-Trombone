@@ -83,7 +83,7 @@ def build(dest: Path) -> None:
         (output / (APP_NAME + "-standalone.exe")).rename(exe)
         # Offscreen tests use a different platform plugin from real Windows.
         for name in ("PySide6/plugins/platforms/qwindows.dll", "PySide6/plugins/platforms/qoffscreen.dll",
-                     "CHANGELOG.md", "assets/mark.png", "examples/simple_scale.tmb", "弹窗应用操作指南.md",
+                     "CHANGELOG.md", "assets/mark.png", "examples/simple_scale.tmb", "docs/guides/弹窗应用操作指南.md",
                      "LICENSE", "licenses/NOTICE.md", "licenses/Python.txt", "licenses/PyInstaller.txt", "licenses/truststore.txt"):
             if not (app / "_internal" / name).is_file():
                 raise RuntimeError(f"Missing Windows application file: {name}")
