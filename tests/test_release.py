@@ -4,6 +4,7 @@ import io
 import json
 import os
 import re
+import sys
 import tempfile
 import unittest
 import zipfile
@@ -11,6 +12,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from lord_of_trombone.core.cli import APP_NAME, APP_SLUG, APP_VERSION
+from lord_of_trombone.resources import resource_root
 from tools import release
 
 
@@ -20,6 +22,15 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(release.APP_NAME, APP_NAME)
         self.assertEqual(release.NAME, f"{APP_SLUG}-{APP_VERSION}")
         self.assertIn("## " + APP_VERSION, (release.ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
+
+    def test_frozen_resources_use_the_same_canonical_path_as_chart_previews(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "examples").mkdir()
+            alias = folder / "examples" / ".."
+            with (patch.object(sys, "frozen", True, create=True),
+                  patch.object(sys, "_MEIPASS", str(alias), create=True)):
+                self.assertEqual(resource_root(), folder.resolve())
 
     def test_source_entrypoints_and_illustrated_guides_are_shipped(self):
         for name in ("src/desktop.py", "src/cli.py", "docs/guides/弹窗应用操作指南.md",

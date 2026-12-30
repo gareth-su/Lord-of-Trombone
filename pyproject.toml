@@ -1,6 +1,6 @@
 [project]
 name = "lord-of-trombone"
-version = "0.11.0"
+version = "0.11.1"
 description = "Desktop autoplay and chart preview for Trombone Champ on Windows"
 requires-python = ">=3.11"
 license = "MIT"

@@ -34,7 +34,7 @@ else:
 
 APP_NAME = "Lord of Trombone"
 APP_SLUG = APP_NAME.replace(" ", "-")
-APP_VERSION = "0.11.0"
+APP_VERSION = "0.11.1"
 PITCH_UNITS_PER_SEMITONE = 13.75
 TROMBONE_CHAMP_APP_ID = "1059990"
 DEFAULT_CONFIG = "config.json"

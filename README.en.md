@@ -14,10 +14,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/gareth-su/Lord-of-Trombone/releases/download/v0.11.0/Lord-of-Trombone-0.11.0-windows-x64.exe"><img src="docs/images/exe.png" width="32%" alt="Download standalone EXE"></a>&nbsp;&nbsp;
-  <a href="https://github.com/gareth-su/Lord-of-Trombone/releases/download/v0.11.0/Lord-of-Trombone-0.11.0-windows-x64.zip"><img src="docs/images/zip.png" width="32%" alt="Download portable ZIP"></a>
+  <a href="https://github.com/gareth-su/Lord-of-Trombone/releases/download/v0.11.1/Lord-of-Trombone-0.11.1-windows-x64.exe"><img src="docs/images/exe.png" width="32%" alt="Download standalone EXE"></a>&nbsp;&nbsp;
+  <a href="https://github.com/gareth-su/Lord-of-Trombone/releases/download/v0.11.1/Lord-of-Trombone-0.11.1-windows-x64.zip"><img src="docs/images/zip.png" width="32%" alt="Download portable ZIP"></a>
   <br>
-  <sub>v0.11.0 &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp; Steam v1.30C &nbsp; · &nbsp; Chinese UI</sub>
+  <sub>v0.11.1 &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp; Steam v1.30C &nbsp; · &nbsp; Chinese UI</sub>
 </p>
 
 ## Play your first song

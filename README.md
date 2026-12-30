@@ -14,10 +14,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/gareth-su/Lord-of-Trombone/releases/download/v0.11.0/Lord-of-Trombone-0.11.0-windows-x64.exe"><img src="docs/images/exe.png" width="32%" alt="下载独立版 EXE"></a>&nbsp;&nbsp;
-  <a href="https://github.com/gareth-su/Lord-of-Trombone/releases/download/v0.11.0/Lord-of-Trombone-0.11.0-windows-x64.zip"><img src="docs/images/zip.png" width="32%" alt="下载便携版 ZIP"></a>
+  <a href="https://github.com/gareth-su/Lord-of-Trombone/releases/download/v0.11.1/Lord-of-Trombone-0.11.1-windows-x64.exe"><img src="docs/images/exe.png" width="32%" alt="下载独立版 EXE"></a>&nbsp;&nbsp;
+  <a href="https://github.com/gareth-su/Lord-of-Trombone/releases/download/v0.11.1/Lord-of-Trombone-0.11.1-windows-x64.zip"><img src="docs/images/zip.png" width="32%" alt="下载便携版 ZIP"></a>
   <br>
-  <sub>v0.11.0 &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp; Steam v1.30C &nbsp; · &nbsp; 中文界面</sub>
+  <sub>v0.11.1 &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp; Steam v1.30C &nbsp; · &nbsp; 中文界面</sub>
 </p>
 
 ## 第一局

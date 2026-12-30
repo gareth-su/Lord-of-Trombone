@@ -892,6 +892,7 @@ class DesktopTests(unittest.TestCase):
         cat.example.click()
         self.assertTrue(cat.in_preview)
         self.assertEqual(len(cat.preview.roll.timeline.notes), 9)
+        self.assertTrue(cat.preview.check.isHidden())
         self.assertFalse(panel.index.exists())
         cat.open_path(self.path / "missing.tmb")
         self.assertFalse(cat.in_preview)

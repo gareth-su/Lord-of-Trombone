@@ -3,4 +3,12 @@
 import sys
 from pathlib import Path
 
-ROOT = Path(sys._MEIPASS) if getattr(sys, "frozen", False) else Path(__file__).resolve().parents[2]
+
+def resource_root() -> Path:
+    # PyInstaller may pass a Windows 8.3 alias. Match resolved chart paths.
+    if getattr(sys, "frozen", False):
+        return Path(sys._MEIPASS).resolve()
+    return Path(__file__).resolve().parents[2]
+
+
+ROOT = resource_root()
